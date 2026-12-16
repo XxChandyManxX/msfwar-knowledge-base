@@ -1,8 +1,8 @@
 import {Client,Events,GatewayIntentBits,MessageFlags,SlashCommandBuilder} from 'discord.js'
-import {build} from './ask.mjs'
+import {autoUpdate} from './updates.mjs'
 const {DISCORD_TOKEN,GUILD_ID}=process.env
 if(!DISCORD_TOKEN||!/^\d{17,20}$/.test(GUILD_ID))throw Error('Set DISCORD_TOKEN and GUILD_ID in the environment.')
-const ask=build()
+const {ask}=autoUpdate()
 const client=new Client({intents:[GatewayIntentBits.Guilds],allowedMentions:{parse:[]}})
 const command=new SlashCommandBuilder().setName('msf').setDescription('Look up an MSFWAR defense or event')
  .addStringOption(o=>o.setName('mode').setDescription('Category').setRequired(true)

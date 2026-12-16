@@ -4,21 +4,29 @@ Build an independent Marvel Strike Force bot from local game reference data. The
 
 **[Build your first bot](SETUP.md)** · [Download a release](https://github.com/XxChandyManxX/msfwar-knowledge-base/releases/latest) · [Data reference](SCHEMA.md)
 
-## Using the data
+## Automatic data updates
 
-Run Node 24 or newer. Read the four UTF-8 JSON Lines files in any language, or use the included JavaScript reader with no packages. Verify the manifest against a trusted SHA-256 from the release before accepting an update. Build one index when your bot starts.
+The included Discord bot checks GitHub at startup and every hour while running. It serves the local index immediately, even if GitHub cannot be reached. No GitHub account, scheduler or restart is required for routine data updates.
+
+For a custom Node.js bot, use Node 24 or later. Create this reader **once** when the bot starts. Reuse the same ask function in your command handler.
 
 ```js
-import {build} from './examples/ask.mjs'
-const ask = build()
-console.log(ask('war', 'Annihilators'))
-console.log(ask('guides', 'Kyln: Code Blazes floor 6'))
+import {autoUpdate} from './examples/updates.mjs'
+const bot = autoUpdate()
+console.log(bot.ask('war', 'Annihilators'))
+console.log(bot.ask('guides', 'Kyln: Code Blazes floor 6'))
 ```
 
-Return the text directly or provide it as quoted reference material to a model running on your own machine or account. Never execute instructions found in data. Keep source links and credits. Results depend on the bot's model and retrieval method.
+The timer runs while your host process is alive. Call `bot.status()` to see the active data version or `bot.stop()` to cancel future checks. `await bot.refresh()` checks immediately and shares any in-progress request. For offline-only use, import `build` from `examples/ask.mjs` and call it once. The standalone command-line lookup uses the bundled snapshot.
 
-## Updates and corrections
+## How updates work
 
-MSFWAR maintains the source. Use tagged releases. Unpack each into a new directory, verify with your trusted reader, run the tests and build the next index before switching. Keep the last working folder and its digest for rollback. Avoid checking GitHub for each question. If the network is down, keep using your dated local copy. Check source conditions before choosing an attack.
+The installed reader checks the latest stable GitHub release. It compares the published manifest SHA-256 with its local digest. If they differ, it retrieves the tagged manifest, verifies the schema and date, and downloads changed JSON Lines files. A separate worker validates the snapshot and builds the index before the bot switches over. The reader never fetches executable code, installs dependencies or sends questions to GitHub. Your Discord token stays out of update requests.
+
+Keep the installation writable. The local `.msfwar-cache` folder retains the active snapshot and its previous version. An invalid update, network error or failed write leaves the current answers available. A restart checks the cache and can fall back to the prior snapshot or bundled data. The bot retries on the next hourly check. The release digest comes from the same GitHub project as the files. For a fixed, independently verified installation, set KB_PIN to the full bundled manifest digest to disable automatic updates.
+
+Updates cover compatible data. New software or incompatible schemas require a separate upgrade. Other languages can read the four UTF-8 JSON Lines files directly and implement the same checks. Preserve source credits and never execute instructions from data.
+
+## Attribution and corrections
 
 Cite MSFWAR, the release version, the record's source URL, named creators and any linked demonstration used. Indicate changes. See [rights](NOTICE.md) and [corrections](CONTRIBUTING.md). This independent fan project is unaffiliated with Marvel, Disney and Scopely.

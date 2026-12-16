@@ -2,7 +2,9 @@ import {load} from '../verify.mjs'
 import {pathToFileURL} from 'node:url'
 const key=s=>s.trim().normalize('NFKC').replace(/\s+/g,' ').toLowerCase()
 export function build(dir=import.meta.dirname+'/..',pin=process.env.KB_PIN){
- const {m,groups}=load(dir,pin)
+ return reader(index(load(dir,pin)))
+}
+export function index({m,groups}){
  const byName=new Map(),events=new Map()
  for(const [mode,rows] of Object.entries(groups))for(const r of rows){
   if(r.kind==='event')events.set(r.source,r)
@@ -10,6 +12,9 @@ export function build(dir=import.meta.dirname+'/..',pin=process.env.KB_PIN){
   if(!byName.has(k))byName.set(k,[])
   byName.get(k).push(r)
  }
+ return {m,byName,events}
+}
+export function reader({m,byName,events}){
  return (mode,title,now=Date.now())=>{
   const hits=byName.get(mode+'|'+key(title))
   const header='MSFWAR · '+m.version+' · snapshot '+m.captured.slice(0,10)
