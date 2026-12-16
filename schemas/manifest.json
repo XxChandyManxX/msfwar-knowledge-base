@@ -1,0 +1,104 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "enum": [
+        1
+      ]
+    },
+    "captured": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "war": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sha256",
+            "count"
+          ],
+          "additionalProperties": false
+        },
+        "arena": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sha256",
+            "count"
+          ],
+          "additionalProperties": false
+        },
+        "crucible": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sha256",
+            "count"
+          ],
+          "additionalProperties": false
+        },
+        "guides": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "count": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "sha256",
+            "count"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "war",
+        "arena",
+        "crucible",
+        "guides"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "captured",
+    "version",
+    "files"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,270 @@
+{
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "counter"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "war",
+            "crucible",
+            "arena"
+          ]
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "team": {
+                "type": "string"
+              },
+              "punch": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "conditionsOmitted": {
+                "type": "boolean"
+              },
+              "globals": {
+                "enum": [
+                  null,
+                  "during globals",
+                  "before/after globals"
+                ]
+              },
+              "videos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "seconds": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "seconds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "team",
+              "punch",
+              "conditionsOmitted",
+              "globals",
+              "videos"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source",
+        "kind",
+        "mode",
+        "attacks"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "event"
+          ]
+        },
+        "recurring": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "auto",
+            "permanent"
+          ]
+        },
+        "updatedAt": {
+          "type": "integer"
+        },
+        "start": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "end": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source",
+        "kind",
+        "recurring",
+        "status",
+        "updatedAt",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "guide"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "integer"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "power": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "powerBasis": {
+          "enum": [
+            "calculated",
+            "unspecified"
+          ]
+        },
+        "iso": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "isoBasis": {
+          "enum": [
+            "unspecified",
+            "suggested",
+            "demonstrated"
+          ]
+        },
+        "creator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "seconds": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "url",
+              "seconds"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source",
+        "kind",
+        "unit",
+        "number",
+        "mode",
+        "updatedAt",
+        "slots",
+        "power",
+        "powerBasis",
+        "iso",
+        "isoBasis",
+        "creator",
+        "videos"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "v1-14a13fc4f37c4022",
+  "captured": "2026-12-16T22:41:10.000Z",
+  "files": {
+    "war": {
+      "count": 2374,
+      "sha256": "aa375538f4fed05d320453e1511dbb85a4d453af44d4c52d7346d614978d81d7"
+    },
+    "crucible": {
+      "count": 384,
+      "sha256": "4fed824f0d54bef1d32a43ab246829fdbc3c8cdbf45ca283d88d9d8d27aeddb3"
+    },
+    "arena": {
+      "count": 12,
+      "sha256": "cc839eadc957d24ff5f721ca5b7d9d69139884982a02c87b880344b18d5623d7"
+    },
+    "guides": {
+      "count": 513,
+      "sha256": "ca66239f5c3b63b4d04ec169f42684c10394a326e10f8b78b0c1c84e83a1b958"
+    }
+  }
+}

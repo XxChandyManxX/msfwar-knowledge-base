@@ -1,0 +1,8 @@
+{
+  "name": "msfwar-local-example",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {"test": "node --test", "start": "node examples/discord.mjs"},
+  "dependencies": {"discord.js": "14.28.1"}
+}
