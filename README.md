@@ -4,6 +4,16 @@ Build an independent Marvel Strike Force bot from local game reference data. The
 
 **[Build your first bot](SETUP.md)** · [Download a release](https://github.com/XxChandyManxX/msfwar-knowledge-base/releases/latest) · [Data reference](SCHEMA.md)
 
+## Shared public research
+
+Try `/msf mode:research name:war` after the initial check. Topics include war, crucible, arena, raid, tower, battleworld, events, characters and general. Links identify public sources. A topic is a title match. A recorded matchup lists the attack and defense attached to a video on MSFWAR. Neither establishes a win or the best counter.
+
+The Discord template automatically checks official news, MSF TV video listings and public MSFWAR matchup evidence at startup and hourly. This separate index complements the four bundled datasets. Each installation sends just a SHA-256 digest of each structured public list to the [research service](https://msfwar-research.chandlerprisk.workers.dev/v1/videos). The service compares it to an independent projection of the same public feed. The first match publishes the current list for all copies. Repeat matches are accepted without increasing confidence. There is no manual queue. News verification depends on the maintainer’s hourly publisher. Feed updates can take another check to propagate.
+
+The research worker has an empty environment and no Discord client. It receives no questions, messages, credentials, private notes, user IDs or server IDs. It indexes public metadata and listed lineups only. It does not upload transcripts, process conversations or watch footage. External services see normal network metadata such as the connecting IP address. Research is held in memory and can be temporarily unavailable after a restart. Core lookups continue independently.
+
+Set `MSFWAR_RESEARCH=off` before starting to opt out. A fixed KB_PIN disables research too. Existing installations need a one-time software upgrade for this feature. Custom integrations can create one `research()` instance from examples/research.mjs at startup, use its local `ask(topic)` and call `stop()` on shutdown. Keep questions outside the collector.
+
 ## Automatic data updates
 
 The included Discord bot checks GitHub at startup and every hour while running. It serves the local index immediately, even if GitHub cannot be reached. No GitHub account, scheduler or restart is required for routine data updates.

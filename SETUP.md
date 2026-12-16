@@ -2,6 +2,8 @@
 
 Start with a local lookup. Then connect it to your Discord server if you want others to use it. You host the bot and supply its credentials. No AI subscription is required.
 
+The Discord example enables [public research sharing](README.md#shared-public-research) by default. It sends a digest of structured public sources only. Set MSFWAR_RESEARCH=off before starting to disable this. No conversation content enters the collector.
+
 ## 1. Download and test
 
 Install [Node.js 24 or later](https://nodejs.org/). Download **Source code (zip)** from the [latest release](https://github.com/XxChandyManxX/msfwar-knowledge-base/releases/latest), extract it into a writable folder and open a terminal inside the folder containing manifest.json.
@@ -33,4 +35,9 @@ The included Discord bot checks GitHub at startup and every hour. It verifies ne
 
 Look for the MSFWAR data message in your terminal. “updated” means new data is active, “unchanged” means you already have the release and “unavailable” means the bot is still using local data. Keep KB_PIN unset for automatic updates.
 
-If you installed an older copy without examples/updates.mjs, follow steps 1 and 2 once in a fresh folder. Reuse your Discord application and settings. Stop the old process before starting the new one. Only data updates automatically. The bot does not replace its own code.
+If you installed an older copy without examples/research.mjs, follow steps 1 and 2 once in a fresh folder. Reuse your Discord application and settings. Stop the old process before starting the new one. Only data updates automatically. The bot does not replace its own code.
+
+
+## 4. Look up public research
+
+Check for “MSFWAR research” entries. “verified” means the service accepted a public list. “read only” means the bot downloaded a shared copy. “unavailable” keeps any prior in-memory results until the next check. Try `/msf mode:research name:war`. Check the original recording for the actual outcome.
